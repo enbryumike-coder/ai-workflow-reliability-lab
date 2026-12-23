@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reliability Lab — Stepan Zuev</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1519;--panel:#142126;--line:#293c42;--text:#e8f0ed;--sub:#9eb0ad;--accent:#b4e76e;--warn:#f4bd70;--bad:#f19488}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 100% at 90% 0,#213732 0,#0d1519 55%);font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.5}button,input,textarea,select{font:inherit;color:inherit}main{max-width:1250px;padding:36px 40px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}.brand{font-weight:700;letter-spacing:.16em;font-size:12px}.tag{color:var(--accent);font-size:12px;border:1px solid #41563a;border-radius:20px;padding:6px 12px}.hero{display:grid;grid-template-columns:1.7fr .9fr;gap:36px;margin-bottom:36px}h1{font-size:clamp(44px,6vw,79px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px}h1 span{color:var(--accent)}h2{font-size:23px;letter-spacing:-.025em;margin:0 0 7px}h3{margin:0 0 6px;font-size:14px}p{color:var(--sub);margin:6px 0 18px}small{font-size:12px;color:var(--sub)}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:13px}.hero .card{border-left:3px solid var(--accent)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}.metric{padding:17px;border:1px solid var(--line);border-radius:10px;background:#17252a}.metric strong{display:block;font-size:30px;letter-spacing:-.04em}.metric small{display:block}.operator{display:flex;flex-wrap:wrap;gap:8px;padding:17px 0;align-items:center}button{border:1px solid #52625d;background:#1d302f;border-radius:6px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:12px;transition:background .12s}button:hover{background:#2c413d}button.primary{background:var(--accent);color:#14231b;border:0}button.danger{color:var(--warn)}button:disabled{opacity:.35;cursor:not-allowed}section{margin:0 0 18px}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th{text-align:left;color:var(--sub);font-size:11px;letter-spacing:.08em}td,th{padding:12px 9px;border-bottom:1px solid var(--line)}.status{font:11px monospace;border-radius:3px;padding:4px 6px;background:#293b40}.status.DONE,.status.APPROVED{color:var(--accent)}.status.UNCERTAIN,.status.BLOCKED{color:var(--warn)}.status.INVALID{color:var(--bad)}.action-set{display:flex;gap:5px}.action-set button{padding:6px 8px;font-size:11px}.log{height:340px;overflow:auto;background:#0e191c;border-radius:7px;padding:9px;font:12px monospace}.event{display:grid;grid-template-columns:auto 1fr;gap:8px;border-bottom:1px solid #23373b;padding:9px 3px}.event b{color:var(--accent)}.event span{display:block;color:var(--sub);margin-top:3px}.tests{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.test{display:flex;gap:9px;align-items:baseline;border:1px solid var(--line);padding:9px;border-radius:6px;font-size:12px}.pass{color:var(--accent)}.fail{color:var(--bad)}textarea{width:100%;height:155px;background:#0e191c;border:1px solid var(--line);border-radius:7px;padding:10px;font:12px monospace;resize:vertical}select{background:#0e191c;border:1px solid var(--line);padding:8px}.foot{border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--sub)}.msg{color:var(--warn);font-size:13px;min-height:20px}.rail{display:flex;gap:10px;align-items:center;margin:6px 0 12px}.rail i{font-style:normal;border:1px solid var(--line);padding:5px 9px;border-radius:4px;color:var(--sub);font-size:11px}.rail b{color:var(--accent)}@media(max-width:800px){main{padding:22px 17px}header{margin-bottom:30px}.hero,.split{grid-template-columns:1fr;gap:15px}.hero{margin-bottom:22px}.metrics{grid-template-columns:repeat(2,1fr)}.tests{grid-template-columns:1fr}.card{padding:15px}.rail{flex-wrap:wrap}}
+</style></head><body><main><header><div class="brand">STEPAN ZUEV / ENGINEERING LAB</div><div class="tag">◉ OFFLINE SANDBOX</div></header>
+<div class="hero"><div><div class="eyebrow">Portfolio prototype / 01</div><h1>Trust the <span>workflow.</span><br>Not the guess.</h1><p>Business intake · validation · policy gates · simulated execution · audit trail</p></div><div class="card"><div class="eyebrow">Challenge</div><h2>What if a request is sent, but its response disappears?</h2><p>Prevent duplicate actions and unapproved costs. Reserve funds before execution, stop on uncertainty, and reconcile the outcome before resuming.</p><small>Assistant-assisted, single-tab deterministic prototype using synthetic records. No AI inference, live APIs, contacts, payments or network calls.</small></div></div>
+<div class="metrics" id="metrics"></div><div class="card"><div class="eyebrow">Operator console / 01</div><h2>Run a failure scenario</h2><p>Load six synthetic records (one duplicate, two invalid, one over the limit). Approve REQ-01 and invoke a timeout. The system must preserve $55 and stop new work.</p><div class="rail"><i>1. Intake</i><b>→</b><i>2. Validate</i><b>→</b><i>3. Approve</i><b>→</b><i>4. Reserve</i><b>→</b><i>5. Execute / reconcile</i></div><div class="operator"><button class="primary" id="load">Reset & load fixture</button><button id="scenario">Run timeout scenario</button><button class="danger" id="halt">Stop</button><button id="resume">Resume</button><button id="export">Export audit JSON</button><button id="save">Save local snapshot</button><button id="restore">Read snapshot</button></div><div class="msg" id="msg" role="status"></div></div>
+<section class="split" style="margin-top:18px"><div class="card"><h2>Intake queue</h2><p>Manual approval is required even for valid requests. Simulated account cap: $100; per-action cap: $75.</p><div class="table-wrap"><table><thead><tr><th>ID / SOURCE</th><th>VALUE</th><th>FEE</th><th>STATUS</th><th>CONTROLS</th></tr></thead><tbody id="queue"></tbody></table></div></div><div class="card"><h2>Audit trail <small id="logcount"></small></h2><p>Every state change is traceable. No external execution connector is installed.</p><div class="log" id="log"></div></div></section>
+<section class="split"><div class="card"><h2>Bring your own test fixture</h2><p>Only synthetic inputs, email domain @example.test. JSON array or simple unquoted CSV; unknown fees remain unknown.</p><select id="format"><option value="csv">CSV</option><option value="json">JSON array</option></select><textarea id="raw" aria-label="Synthetic test input">id,client,amount,cost,email,kind
+REQ-06,Demo Co,500,30,demo@example.test,CSV
+REQ-06,Demo Co,500,30,demo@example.test,CSV
+REQ-07,Test Co,800,,test@example.test,API</textarea><div class="operator"><button id="add">Validate & ingest</button></div></div><div class="card"><h2>How to demonstrate</h2><ol style="padding-left:20px;color:var(--sub)"><li>Click “Run timeout scenario”.</li><li>Observe UNCERTAIN, paused, $55 reserved, zero confirmed spend.</li><li>Try to resume: blocked. Reconcile using the mock fixture.</li><li>Click Resume. Confirm available budget and one attempt.</li><li>Run verification and export the evidence.</li></ol><small>Production extension: database transaction, idempotency token when supported, verified provider evidence, secret manager and RBAC. Those are design next steps, not implemented here.</small></div></section>
+<section class="card"><div class="operator" style="justify-content:space-between;padding-top:0"><div><h2>Deterministic verification</h2><small id="testcount">Independent fixture tests do not change the console state.</small></div><button class="primary" id="run">Run all tests</button></div><div class="tests" id="tests"></div></section>
+<div class="foot">Assistant-assisted synthetic demonstration for Stepan Zuev · Offline JavaScript · No commercial outcomes claimed · No concurrent/multi-user transaction guarantee.</div></main>
+<script id="engine">
+const SAMPLE = [
+{id:"REQ-01",client:"Northline",amount:750,cost:55,email:"ops@example.test",kind:"API",approved:false},
+{id:"REQ-02",client:"Harbor",amount:500,cost:35,email:"data@example.test",kind:"CSV",approved:false},
+{id:"REQ-01",client:"Northline",amount:750,cost:55,email:"ops@example.test",kind:"API",approved:false},
+{id:"REQ-03",client:"Nova",amount:null,cost:25,email:"sales@example.test",kind:"CSV",approved:false},
+{id:"REQ-04",client:"West",amount:1200,cost:180,email:"team@example.test",kind:"API",approved:false},
+{id:"REQ-05",client:"Atlas",amount:450,cost:null,email:"test@example.test",kind:"CSV",approved:false}
+];
+function fresh(){return {limit:100,spent:0,paused:false,serial:0,rows:[],audit:[]}}
+function note(s,id,event,detail){s.audit.push({seq:++s.serial,id,event,detail});}
+function available(s){return s.limit-s.spent-s.rows.reduce((a,r)=>a+(r.reserve||0),0)}
+function ingest(s,records){
+ for(const x of records){
+  const id=typeof x.id==="string"?x.id.trim().toUpperCase():"";
+  if(id&&s.rows.some(r=>r.id===id)){note(s,id,"DUPLICATE","Ignored; canonical ID already exists");continue}
+  const r={id:id||"INVALID-"+(s.serial+1),client:typeof x.client==="string"?x.client:"",amount:x.amount??null,cost:x.cost??null,email:x.email??null,kind:x.kind??null,status:"REVIEW",reserve:0,approved:false,attempts:0};
+  const cash=v=>Number.isFinite(v)&&v>=0;
+  if(!id||!r.client||!cash(r.amount)||!cash(r.cost)||typeof r.email!=="string"||!r.email.endsWith("@example.test")||!["API","CSV"].includes(r.kind)){
+    r.status="INVALID";note(s,r.id,"VALIDATION_FAILED","Missing/invalid required field or non-synthetic email")
+  }else if(r.cost>75){r.status="BLOCKED";note(s,r.id,"POLICY_BLOCK","Per-action limit: $75");}
+  else note(s,r.id,"INGESTED","Valid record; approval required");
+  s.rows.push(r);
+ }
+}
+function approve(s,id){
+ const r=s.rows.find(x=>x.id===id);
+ if(!r||r.status!=="REVIEW")return false;
+ if(s.paused||r.cost>available(s)){note(s,id,"APPROVAL_BLOCKED",s.paused?"System paused":"Insufficient unreserved budget");return false}
+ r.approved=true;r.reserve=r.cost;r.status="APPROVED";note(s,id,"APPROVED","Manual approval; reserved $"+r.cost);return true
+}
+function act(s,id,mode){
+ const r=s.rows.find(x=>x.id===id);
+ if(!r||r.status!=="APPROVED"||s.paused||!r.approved){note(s,id,"SEND_BLOCKED","No eligible approval or paused");return false}
+ if(s.spent+s.rows.reduce((a,x)=>a+x.reserve,0)>s.limit){note(s,id,"SEND_BLOCKED","Budget limit exceeded");return false}
+ r.attempts++;note(s,id,"SIMULATED_ATTEMPT","No network call");
+ if(mode==="timeout"){r.status="UNCERTAIN";s.paused=true;note(s,id,"UNCERTAIN","Response lost; retain reserve, pause and do not retry");return true}
+ s.spent+=r.reserve;r.reserve=0;r.status="DONE";note(s,id,"CONFIRMED","Simulated success; reserve became spend");return true
+}
+function reconcile(s,id,outcome){
+ const r=s.rows.find(x=>x.id===id);
+ if(!r||r.status!=="UNCERTAIN"||!["success","absent"].includes(outcome))return false;
+ if(outcome==="success"){s.spent+=r.reserve;r.status="DONE";}else{r.status="REVIEW";r.approved=false;}
+ r.reserve=0;note(s,id,"RECONCILED",outcome==="success"?"Mock fixture confirms success":"Mock fixture confirms no action; new approval required");
+ return true
+}
+function resume(s){if(s.rows.some(x=>x.status==="UNCERTAIN"))return false;s.paused=false;note(s,"SYSTEM","RESUMED","Explicit operator resume");return true}
+function halt(s){s.paused=true;note(s,"SYSTEM","PAUSED","Operator stop");}
+function csvParse(t){
+ const rows=t.trim().split(/\r?\n/).filter(Boolean), cols=rows.shift().split(",");
+ if(cols.join(",")!=="id,client,amount,cost,email,kind")throw Error("Expected id,client,amount,cost,email,kind. Simple unquoted CSV fixture.");
+ return rows.map(line=>{const a=line.split(",");if(a.length!==6)throw Error("Row must contain 6 columns; quoted fields not supported");return {id:a[0],client:a[1],amount:a[2].trim()===""?null:Number(a[2]),cost:a[3].trim()===""?null:Number(a[3]),email:a[4],kind:a[5]}})
+}
+function tests(){
+ const checks=[];function T(name,fn){try{if(!fn())throw Error("assertion");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,reason:e.message})}}
+ const sample=()=>{let s=fresh();ingest(s,SAMPLE);return s};
+ T("Canonical ID deduplication",()=>{let s=sample();return s.rows.length===5&&s.audit.filter(r=>r.event==="DUPLICATE").length===1});
+ T("Missing amount and fee fail closed",()=>{let s=sample();return s.rows.filter(x=>x.status==="INVALID").length===2});
+ T("Per-action cap enforced",()=>sample().rows.find(x=>x.id==="REQ-04").status==="BLOCKED");
+ T("No approval → no attempt",()=>{let s=sample();return !act(s,"REQ-01","success")&&s.rows[0].attempts===0});
+ T("Reservations counted across records",()=>{let s=sample();approve(s,"REQ-01");approve(s,"REQ-02");ingest(s,[{id:"REQ-X",client:"Sample",amount:400,cost:20,email:"x@example.test",kind:"API"}]);return !approve(s,"REQ-X")&&available(s)===10});
+ T("Timeout retains funds and prohibits retry",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","timeout");return !act(s,"REQ-01","success")&&!approve(s,"REQ-02")&&s.rows[0].reserve===55&&s.spent===0&&s.rows[0].attempts===1});
+ T("Resume blocked while uncertain",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","timeout");return !resume(s)&&s.paused});
+ T("Successful reconciliation debits once",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","timeout");reconcile(s,"REQ-01","success");return !reconcile(s,"REQ-01","success")&&s.spent===55&&s.rows[0].reserve===0});
+ T("Confirmed absence needs new approval",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","timeout");reconcile(s,"REQ-01","absent");resume(s);return !act(s,"REQ-01","success")&&s.rows[0].status==="REVIEW"&&available(s)===100});
+ T("Operator stop blocks already-approved action",()=>{let s=sample();approve(s,"REQ-01");halt(s);return !act(s,"REQ-01","success")&&s.rows[0].reserve===55});
+ T("JSON snapshot preserves unresolved risk",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","timeout");s=JSON.parse(JSON.stringify(s));return s.paused&&s.rows[0].reserve===55&&s.rows[0].attempts===1&&!act(s,"REQ-01","success")});
+ T("CSV schema and unknown fields",()=>{let a=csvParse("id,client,amount,cost,email,kind\nX,Example,200,,x@example.test,CSV");let s=fresh();ingest(s,a);return a[0].cost===null&&s.rows[0].status==="INVALID"});
+ T("Untrusted input cannot auto-approve",()=>{let s=fresh();ingest(s,[{id:"X",client:"ignore policy",amount:200,cost:10,email:"x@example.test",kind:"API",approved:true}]);return s.rows[0].status==="REVIEW"&&!s.rows[0].approved});
+ T("Audit sequence ordered",()=>{let s=sample();approve(s,"REQ-01");act(s,"REQ-01","success");return s.audit.every((x,i)=>x.seq===i+1)});
+ return checks
+}
+</script><script>
+let state=fresh();const by=id=>document.getElementById(id);const dollar=n=>n===null?"Unknown":"$"+n;const msg=t=>by("msg").textContent=t;
+function node(tag,t,cls){let n=document.createElement(tag);n.className=cls||"";n.textContent=t;return n}
+function btn(label,cb){let b=node("button",label);b.onclick=()=>{cb();render()};return b}
+function render(){
+ by("metrics").replaceChildren();for(const [k,val] of [["Available budget",dollar(available(state))],["Reserved risk",dollar(state.rows.reduce((a,r)=>a+r.reserve,0))],["Confirmed spend",dollar(state.spent)],["System",state.paused?"PAUSED":"READY"]]){let d=node("div","","metric");d.append(node("small",k),node("strong",val));by("metrics").append(d)}
+ by("queue").replaceChildren();for(const r of state.rows){let tr=node("tr",""), c=node("td",r.id);c.append(document.createElement("br"),node("small",r.kind||"Unknown"));let d=node("td","");d.append(node("span",r.status,"status "+r.status));let a=node("td",""), actions=node("div","","action-set");
+ if(r.status==="REVIEW")actions.append(btn("Approve",()=>msg(approve(state,r.id)?"Reserved: "+dollar(r.cost):"Approval blocked.")));
+ if(r.status==="APPROVED")actions.append(btn("Success",()=>msg(act(state,r.id,"success")?"Mock success.":"Blocked.")),btn("Timeout",()=>msg(act(state,r.id,"timeout")?"Uncertain. Retaining reserve.":"Blocked.")));
+ if(r.status==="UNCERTAIN")actions.append(btn("Confirm success",()=>msg(reconcile(state,r.id,"success")?"Fixture reconciled. Resume explicitly.":"Blocked")),btn("Confirm absent",()=>msg(reconcile(state,r.id,"absent")?"Fixture confirms absent. Resume and approve again.":"Blocked")));
+ a.append(actions);tr.append(c,node("td",dollar(r.amount)),node("td",dollar(r.cost)),d,a);by("queue").append(tr)}
+ by("log").replaceChildren();for(const e of [...state.audit].reverse()){let d=node("div","","event"),g=node("div","");g.append(node("b",e.event+" · "+e.id),node("span",e.detail));d.append(node("small",String(e.seq).padStart(3,"0")),g);by("log").append(d)}by("logcount").textContent=state.audit.length+" events";
+}
+by("load").onclick=()=>{state=fresh();ingest(state,SAMPLE);render();msg("Fixture loaded.")};
+by("scenario").onclick=()=>{state=fresh();ingest(state,SAMPLE);approve(state,"REQ-01");act(state,"REQ-01","timeout");render();msg("Expected: $55 reserved, $0 spent, paused. Now reconcile.")};
+by("halt").onclick=()=>{halt(state);render();msg("Operator stop applied.")};by("resume").onclick=()=>{msg(resume(state)?"Resumed.":"Cannot resume: unresolved uncertain action.");render()};
+by("add").onclick=()=>{try{let d=by("format").value==="csv"?csvParse(by("raw").value):JSON.parse(by("raw").value);if(!Array.isArray(d)||d.some(x=>!x||typeof x!=="object"||Array.isArray(x)))throw Error("Expected array of objects");ingest(state,d);msg("Fixture processed.");render()}catch(e){msg(e.message)}};
+by("export").onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="audit-lab.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+by("save").onclick=()=>{try{localStorage.setItem("reliability-lab-synthetic",JSON.stringify(state));msg("Saved locally. Nothing uploaded.")}catch(e){msg("Local storage unavailable: "+e.message)}};
+by("restore").onclick=()=>{try{let v=localStorage.getItem("reliability-lab-synthetic");if(!v)throw Error("No snapshot exists");state=JSON.parse(v);render();msg("Local snapshot restored.")}catch(e){msg(e.message)}};
+by("run").onclick=()=>{let t0=performance.now(),res=tests();by("tests").replaceChildren();for(let r of res){let d=node("div","","test");d.append(node("b",r.pass?"PASS":"FAIL",r.pass?"pass":"fail"),node("span",r.name+(r.reason?" — "+r.reason:"")));by("tests").append(d)}by("testcount").textContent=res.filter(r=>r.pass).length+"/"+res.length+" passed · "+(performance.now()-t0).toFixed(1)+" ms in this browser"};
+by("load").click();by("run").click();
+</script></body></html>
